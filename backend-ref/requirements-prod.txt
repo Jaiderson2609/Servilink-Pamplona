@@ -1,6 +1,6 @@
 # Dependencias de ejecucion del backend (sin herramientas de prueba). Versiones fijadas para que la
 # imagen sea reproducible: lo que se probo en CI es lo que se empaqueta.
-annotated-doc==0.0.5
+annotated-doc==0.0.7
 annotated-types==0.8.0
 anyio==4.16.0
 certifi==2026.10.23
