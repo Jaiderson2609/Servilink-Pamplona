@@ -11,13 +11,16 @@ import { PASOS, cop, cuentaAtras, estrellasTexto, hora, metros, unirMensajes } f
 
 const Mapa = lazy(() => import('./Mapa.jsx')); // Leaflet pesa: se descarga solo cuando hay un mapa en pantalla
 
+/** "Volver" lleva a la lista desde la que se abrió la solicitud: la misma pestaña que el menú deja activa en el detalle. */
+const DESTINO_VOLVER = { HOGAR: '#/h/solicitudes', TECNICO: '#/t/servicios', ADMIN: '#/a/solicitudes' };
+
 export default function Detalle({ id }) {
   const { yo } = useSesion();
   const { datos: s, error, cargando, recargar } = usePolling(() => api('/service-requests/' + id), 6000, [id], (e) => e.tipo === 'solicitud' && e.id === id);
 
   return (
     <>
-      <button className="btn sec chico solo-ancho" onClick={() => ir('#/')}>← Volver</button>
+      <button className="btn sec chico solo-ancho" onClick={() => ir(DESTINO_VOLVER[yo?.rol] || '#/')}>← Volver</button>
       <div className="pila">
         {cargando ? <Cargando /> : error || !s ? (
           <div className="vacio">{error?.status === 404 || error?.status === 403 ? 'No encontramos esta solicitud o no tienes acceso a ella.' : `No pudimos cargar la solicitud. ${error?.message ?? ''}`}</div>
